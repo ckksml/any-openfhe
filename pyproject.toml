@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "any-openfhe"
-version = "1.6.2.0"
+version = "1.6.2.0.post1"
 description = "OpenFHE for Python on Linux, Windows and macOS (not an official OpenFHE package)"
 readme = "README.md"
 # the bindings and OpenFHE (BSD-2-Clause), cereal and pybind11 (BSD-3-Clause), and the runtime libraries each wheel
