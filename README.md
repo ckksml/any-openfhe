@@ -3,7 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/any-openfhe)](https://pypi.org/project/any-openfhe/)
 [![Wheels](https://github.com/enkando/any-openfhe/actions/workflows/wheels.yml/badge.svg?branch=main&event=push)](https://github.com/enkando/any-openfhe/actions/workflows/wheels.yml?query=branch%3Amain)
 [![OpenFHE version](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fenkando%2Fany-openfhe%2Fmain%2Fversions.env&search=OPENFHE_DEVELOPMENT_TAG%3Dv%28.%2B%29&replace=%241&label=OpenFHE&color=blue)](https://github.com/openfheorg/openfhe-development/releases)
-[![Python 3.12 | 3.13 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://github.com/enkando/any-openfhe#readme)
+[![Python 3.12 | 3.13 | 3.14 | 3.15](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue)](https://github.com/enkando/any-openfhe#readme)
 [![Platforms: Linux | Windows | macOS](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-blue)](https://github.com/enkando/any-openfhe#readme)
 [![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue)](https://github.com/enkando/any-openfhe/blob/main/LICENSE)
 
@@ -18,11 +18,11 @@ compiles the same upstream sources into standard wheels for more systems:
 
 | System | Python |
 |---|---|
-| Linux x86-64, glibc 2.28 or later (Ubuntu 20.04+, Debian 11+, RHEL 8+) | 3.12, 3.13, 3.14 |
-| Linux ARM64, glibc 2.28 or later | 3.12, 3.13, 3.14 |
-| Windows 10 or later, x86-64 | 3.12, 3.13, 3.14 |
-| macOS 11 or later, Intel | 3.12, 3.13, 3.14 |
-| macOS 11 or later, Apple silicon | 3.12, 3.13, 3.14 |
+| Linux x86-64, glibc 2.28 or later (Ubuntu 20.04+, Debian 11+, RHEL 8+) | 3.12, 3.13, 3.14, 3.15 |
+| Linux ARM64, glibc 2.28 or later | 3.12, 3.13, 3.14, 3.15 |
+| Windows 10 or later, x86-64 | 3.12, 3.13, 3.14, 3.15 |
+| macOS 11 or later, Intel | 3.12, 3.13, 3.14, 3.15 |
+| macOS 11 or later, Apple silicon | 3.12, 3.13, 3.14, 3.15 |
 
 OpenFHE does not build with MSVC, the compiler of the official Windows Python, so the Windows wheels are compiled
 with GCC's UCRT toolchain (MinGW-w64), which links to the same C runtime; the wheels carry the GCC runtime DLLs and
@@ -33,7 +33,7 @@ need nothing else installed.
 ckksml had to run on platforms that the official packages do not cover yet. The same wheels are useful elsewhere:
 
 - **OpenFHE in Python on Windows, without WSL**, or on Linux ARM64 and Intel Macs, without compiling anything.
-- **Python 3.14**, or a Linux distribution other than the Ubuntu releases the official wheels target.
+- **Python 3.14 and 3.15**, or a Linux distribution other than the Ubuntu releases the official wheels target.
 - **Teaching and workshops**: one `pip install` for a class with different computers.
 - **Continuous integration**: tests of an OpenFHE project on several systems, without building OpenFHE in each job.
 - **ARM servers and boards**, such as AWS Graviton or a 64-bit Raspberry Pi OS.

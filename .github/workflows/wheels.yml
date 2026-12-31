@@ -94,6 +94,7 @@ jobs:
             3.12
             3.13
             3.14
+            3.15
       - name: Build and repair the wheels
         shell: pwsh
         env:
@@ -104,7 +105,7 @@ jobs:
           $env:PATH = "$ucrt;$env:PATH"
           $env:CC = "$ucrt\gcc.exe"
           $env:CXX = "$ucrt\g++.exe"
-          foreach ($v in "3.12", "3.13", "3.14") {
+          foreach ($v in "3.12", "3.13", "3.14", "3.15") {
             py -$v -m pip install --quiet build delvewheel
             if (Test-Path dist-raw) { Remove-Item -Recurse -Force dist-raw }
             py -$v -m build --wheel --outdir dist-raw
@@ -130,9 +131,11 @@ jobs:
           - { arch: x86_64, os: ubuntu-24.04, image: "python:3.12-slim-bullseye" }
           - { arch: x86_64, os: ubuntu-24.04, image: "python:3.13-slim-bookworm" }
           - { arch: x86_64, os: ubuntu-24.04, image: "python:3.14-slim-trixie" }
+          - { arch: x86_64, os: ubuntu-24.04, image: "python:3.15-slim-trixie" }
           - { arch: aarch64, os: ubuntu-24.04-arm, image: "python:3.12-slim-bullseye" }
           - { arch: aarch64, os: ubuntu-24.04-arm, image: "python:3.13-slim-bookworm" }
           - { arch: aarch64, os: ubuntu-24.04-arm, image: "python:3.14-slim-trixie" }
+          - { arch: aarch64, os: ubuntu-24.04-arm, image: "python:3.15-slim-trixie" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -161,7 +164,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.12", "3.13", "3.14"]
+        python: ["3.12", "3.13", "3.14", "3.15"]
     defaults:
       run:
         shell: bash
@@ -196,7 +199,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.12", "3.13", "3.14"]
+        python: ["3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -227,7 +230,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.12", "3.13", "3.14"]
+        python: ["3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

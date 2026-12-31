@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "any-openfhe"
-version = "1.6.2.0.post1"
+version = "1.6.2.0.post2"
 description = "OpenFHE for Python on Linux, Windows and macOS (not an official OpenFHE package)"
 readme = "README.md"
 # the bindings and OpenFHE (BSD-2-Clause), cereal and pybind11 (BSD-3-Clause), and the runtime libraries each wheel
@@ -27,6 +27,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Security :: Cryptography",
 ]
 
@@ -42,7 +43,7 @@ wheel.packages = ["src/any_openfhe"]
 sdist.exclude = ["build-src"]
 
 [tool.cibuildwheel]
-build = "cp312-* cp313-* cp314-*"
+build = "cp312-* cp313-* cp314-* cp315-*"
 skip = ["*-musllinux_*", "cp3??t-*"]
 build-verbosity = 1
 before-all = "bash ci/build_openfhe.sh"
